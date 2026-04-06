@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection - users can read/write their own profile
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null;
+    }
+
+    // Workers collection - authenticated users can create/update their own worker profiles
+    match /workers/{workerId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null &&
+        (resource.data.userId == request.auth.uid || resource.data.userId == 'anonymous');
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // Inquiries collection - anyone can create inquiries, workers can read theirs
+    match /inquiries/{inquiryId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+    }
+
+    // Reviews collection - authenticated users can create reviews
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+    }
+  }
+}
