@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  Rocket, CheckCircle2, Circle, ChevronDown, ChevronUp,
-  Phone, Users, IndianRupee, MessageCircle
+  Rocket, CheckCircle2, Circle, ChevronDown, ChevronUp
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
