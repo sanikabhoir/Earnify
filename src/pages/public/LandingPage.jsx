@@ -3,8 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ChefHat, Scissors, Wrench, GraduationCap, Sparkles,
-  ArrowRight, ArrowUpRight, Users, MapPin, Wallet,
-  CheckCircle, Star, Quote
+  ArrowRight, Wallet, CheckCircle, Quote
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';

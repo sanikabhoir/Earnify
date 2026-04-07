@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   BarChart3, TrendingUp, Users, Zap, Calendar,
-  ArrowUp, ArrowRight, Sparkles, MapPin
+  ArrowRight, Sparkles, MapPin
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getMarketDemand, getSuccessStory } from '../services/aiCoach';

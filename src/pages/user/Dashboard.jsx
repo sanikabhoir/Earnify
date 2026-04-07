@@ -4,8 +4,7 @@ import { motion } from 'framer-motion';
 import {
   TrendingUp, Users, BookOpen, Target, Calendar,
   ChevronRight, Trophy, Award, ArrowRight, Wallet,
-  Lightbulb, Rocket, Quote, CheckCircle2, Sparkles,
-  Bot, Brain
+  Lightbulb, Rocket, CheckCircle2, Sparkles, Brain
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -30,7 +29,7 @@ const motivationalQuotes = [
 
 const Dashboard = () => {
   const { userProfile, milestones, badges } = useAuth();
-  const { t } = useLanguage();
+  useLanguage(); // Hook for language context
   const [weeklyData, setWeeklyData] = useState([]);
   const [totalEarnings, setTotalEarnings] = useState(0);
   const [communityCount, setCommunityCount] = useState(500);

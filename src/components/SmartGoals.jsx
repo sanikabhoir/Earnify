@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Target, CheckCircle2, Circle, ChevronRight, Sparkles,
-  Trophy, Lightbulb, BookOpen, IndianRupee, Users, Rocket
+  Trophy, Lightbulb, BookOpen, IndianRupee, Rocket
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { generateSmartGoals } from '../services/aiCoach';

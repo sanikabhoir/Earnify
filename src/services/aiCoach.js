@@ -692,7 +692,7 @@ const generateProgressRecommendations = (status, avgEarning) => {
   return baseRecs[status] || baseRecs.stable;
 };
 
-export default {
+const aiCoachService = {
   getPersonalizedRecommendations,
   predictIncome,
   getMarketDemand,
@@ -702,3 +702,5 @@ export default {
   getCoachMessage,
   analyzeProgress
 };
+
+export default aiCoachService;

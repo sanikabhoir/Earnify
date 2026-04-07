@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  BookOpen, CheckCircle2, Circle, Clock, Award,
+  BookOpen, CheckCircle2, Clock, Award,
   Sparkles, ChevronRight, Play, ExternalLink, Star
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';

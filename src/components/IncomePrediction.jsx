@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   TrendingUp, Clock, Calendar, Target, Sparkles,
-  ChevronUp, ChevronDown, IndianRupee, Info
+  ChevronUp, ChevronDown, Info
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { predictIncome } from '../services/aiCoach';

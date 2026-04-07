@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Bot, Sparkles, TrendingUp, Lightbulb, MapPin, Play,
-  Star, Trophy, Zap, Rocket, ChevronRight, X, MessageCircle
+  Star, Trophy, Zap, Rocket, ChevronRight
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getPersonalizedRecommendations, getCoachMessage, analyzeProgress } from '../services/aiCoach';

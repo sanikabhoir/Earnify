@@ -10,7 +10,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import LanguageToggle from './LanguageToggle';
 
 const Navbar = () => {
-  const { isAuthenticated, isAdmin, userProfile, logout, badges } = useAuth();
+  const { isAuthenticated, isAdmin, userProfile, logout } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
