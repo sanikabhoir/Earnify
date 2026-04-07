@@ -13,7 +13,7 @@ import LanguageToggle from '../../components/common/LanguageToggle';
 
 const LandingPage = () => {
   const { isAuthenticated, isOnboarded } = useAuth();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
   const [memberCount, setMemberCount] = useState(500);
 
@@ -26,14 +26,39 @@ const LandingPage = () => {
   }, [isAuthenticated, isOnboarded, navigate]);
 
   const skills = [
-    { id: 'cooking', name: 'Cooking', nameHi: 'खाना बनाना', icon: ChefHat, earning: '15-25K', color: 'orange' },
-    { id: 'stitching', name: 'Stitching', nameHi: 'सिलाई', icon: Scissors, earning: '12-20K', color: 'pink' },
-    { id: 'teaching', name: 'Teaching', nameHi: 'पढ़ाना', icon: GraduationCap, earning: '18-30K', color: 'emerald' },
-    { id: 'repairing', name: 'Repairing', nameHi: 'मरम्मत', icon: Wrench, earning: '20-35K', color: 'cyan' },
-    { id: 'cleaning', name: 'Cleaning', nameHi: 'सफाई', icon: Sparkles, earning: '10-18K', color: 'violet' },
+    { id: 'cooking', name: t('skill.cooking'), icon: ChefHat, earning: '15-25K', color: 'orange' },
+    { id: 'stitching', name: t('skill.stitching'), icon: Scissors, earning: '12-20K', color: 'pink' },
+    { id: 'teaching', name: t('skill.teaching'), icon: GraduationCap, earning: '18-30K', color: 'emerald' },
+    { id: 'repairing', name: t('skill.repairing'), icon: Wrench, earning: '20-35K', color: 'cyan' },
+    { id: 'cleaning', name: t('skill.cleaning'), icon: Sparkles, earning: '10-18K', color: 'violet' },
   ];
 
-  const testimonials = [
+  const testimonials = language === 'hi' ? [
+    {
+      name: 'कविता शर्मा',
+      location: 'लखनऊ',
+      skill: 'टिफिन सर्विस',
+      quote: '3 ग्राहकों से शुरुआत की, अब 40 परिवारों को खाना देती हूं। मेरे पति मुझ पर गर्व करते हैं।',
+      earning: '₹28,000/महीना',
+      avatar: 'क'
+    },
+    {
+      name: 'रवि कुमार',
+      location: 'पुणे',
+      skill: 'मोबाइल मरम्मत',
+      quote: 'फैक्ट्री की नौकरी छोड़ी। अब खुद का बॉस हूं और ज्यादा कमाता हूं।',
+      earning: '₹35,000/महीना',
+      avatar: 'र'
+    },
+    {
+      name: 'मीना देवी',
+      location: 'जयपुर',
+      skill: 'सिलाई',
+      quote: 'सिंगल मदर हूं। Earnify ने मुझे शुरू करने का आत्मविश्वास दिया।',
+      earning: '₹22,000/महीना',
+      avatar: 'म'
+    }
+  ] : [
     {
       name: 'Kavita Sharma',
       location: 'Lucknow',
@@ -60,6 +85,50 @@ const LandingPage = () => {
     }
   ];
 
+  // Translated content
+  const content = {
+    heroTitle: language === 'hi' ? 'अपने हुनर से' : 'Your skills can',
+    heroHighlight: language === 'hi' ? 'पैसे कमाएं' : 'earn you money',
+    heroSubtitle: language === 'hi' 
+      ? 'चाहे आप खाना बनाते हों, सिलाई करते हों, पढ़ाते हों, मरम्मत करते हों या सफाई करते हों — अपने शहर और अनुभव के आधार पर व्यक्तिगत कमाई योजना पाएं।'
+      : 'Whether you cook, stitch, teach, repair or clean — get a personalized earning plan based on your location and experience.',
+    ctaPrimary: language === 'hi' ? 'अपनी कमाई योजना पाएं' : 'Get Your Earning Plan',
+    ctaSecondary: language === 'hi' ? 'कैसे काम करता है' : 'How It Works',
+    free: language === 'hi' ? '100% मुफ्त' : '100% Free',
+    noInvestment: language === 'hi' ? 'कोई निवेश नहीं' : 'No investment needed',
+    anyCity: language === 'hi' ? 'किसी भी शहर में काम करे' : 'Works in any city',
+    chooseSkill: language === 'hi' ? 'अपना कौशल चुनें' : 'Choose your skill',
+    chooseSkillDesc: language === 'hi' ? 'हर कौशल में कई कमाई के रास्ते हैं। हम आपको सबसे अच्छा चुनने में मदद करते हैं।' : 'Each skill has multiple earning paths. We help you pick the best one.',
+    howItWorks: language === 'hi' ? 'कैसे काम करता है' : 'How it works',
+    threeSteps: language === 'hi' ? 'कमाई शुरू करने के 3 आसान कदम' : '3 simple steps to start earning',
+    step1Title: language === 'hi' ? 'अपना कौशल बताएं' : 'Tell us your skill',
+    step1Desc: language === 'hi' ? 'चुनें कि आप किसमें अच्छे हैं — खाना बनाना, सिलाई, पढ़ाना, मरम्मत या सफाई' : 'Choose what you are good at — cooking, stitching, teaching, repairing or cleaning',
+    step2Title: language === 'hi' ? 'अपनी योजना पाएं' : 'Get your plan',
+    step2Desc: language === 'hi' ? 'हम आपके शहर, अनुभव का विश्लेषण करते हैं और व्यक्तिगत कमाई रोडमैप बनाते हैं' : 'We analyze your city, experience and create a personalized earning roadmap',
+    step3Title: language === 'hi' ? 'कमाई शुरू करें' : 'Start earning',
+    step3Desc: language === 'hi' ? 'स्टेप-बाय-स्टेप एक्शन प्लान का पालन करें और अपनी प्रगति ट्रैक करें' : 'Follow the step-by-step action plan and track your progress',
+    realStories: language === 'hi' ? 'असली कहानियां, असली कमाई' : 'Real stories, real earnings',
+    realStoriesDesc: language === 'hi' ? 'आप जैसे लोग जिन्होंने अपनी यात्रा शुरू की' : 'People like you who started their journey',
+    activeEarners: language === 'hi' ? 'सक्रिय कमाने वाले' : 'Active Earners',
+    womenUsers: language === 'hi' ? 'महिला उपयोगकर्ता' : 'Women Users',
+    tier23Cities: language === 'hi' ? 'टियर 2-3 शहर' : 'Tier 2-3 Cities',
+    avgFirstMonth: language === 'hi' ? 'औसत पहला महीना' : 'Avg First Month',
+    readyToStart: language === 'hi' ? 'कमाई शुरू करने के लिए तैयार?' : 'Ready to start earning?',
+    joinPeople: language === 'hi' 
+      ? `${memberCount.toLocaleString()}+ लोगों से जुड़ें जो पहले से ही अपने कौशल से कमा रहे हैं। शुरू करने में बस 2 मिनट लगते हैं।`
+      : `Join ${memberCount.toLocaleString()}+ people who are already earning with their skills. It takes 2 minutes to get started.`,
+    getStarted: language === 'hi' ? 'मुफ्त शुरू करें' : 'Get Started Free',
+    noCards: language === 'hi' ? 'कोई क्रेडिट कार्ड नहीं • कोई फीस नहीं • बस अवसर' : 'No credit card • No fees • Just opportunities',
+    tagline: language === 'hi' ? 'हुनर को सशक्त बनाना, जिंदगी बदलना' : 'Empowering skills, changing lives',
+    login: t('auth.login'),
+    startFree: language === 'hi' ? 'मुफ्त शुरू करें' : 'Start Free',
+    about: language === 'hi' ? 'हमारे बारे में' : 'About',
+    privacy: language === 'hi' ? 'गोपनीयता' : 'Privacy',
+    terms: language === 'hi' ? 'शर्तें' : 'Terms',
+    perMonth: language === 'hi' ? '/महीना' : '/mo',
+    peopleEarning: language === 'hi' ? 'लोग कमा रहे हैं' : 'people earning'
+  };
+
   return (
     <div className="min-h-screen bg-zinc-950 text-white">
       {/* Grid Background */}
@@ -81,10 +150,10 @@ const LandingPage = () => {
           <div className="flex items-center gap-3">
             <LanguageToggle />
             <Link to="/login" className="btn-ghost hidden sm:flex">
-              Log in
+              {content.login}
             </Link>
             <Link to="/register" className="btn-primary text-sm px-5 py-2.5">
-              Start Free
+              {content.startFree}
             </Link>
           </div>
         </div>
@@ -102,7 +171,7 @@ const LandingPage = () => {
             >
               <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse-soft" />
               <span className="text-sm text-zinc-400">
-                {memberCount.toLocaleString()}+ people earning
+                {memberCount.toLocaleString()}+ {content.peopleEarning}
               </span>
             </motion.div>
 
@@ -113,9 +182,9 @@ const LandingPage = () => {
               transition={{ delay: 0.1 }}
               className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.1] tracking-tight mb-6"
             >
-              Your skills can
+              {content.heroTitle}
               <br />
-              <span className="text-brand">earn you money</span>
+              <span className="text-brand">{content.heroHighlight}</span>
             </motion.h1>
 
             {/* Subtitle */}
@@ -125,8 +194,7 @@ const LandingPage = () => {
               transition={{ delay: 0.2 }}
               className="text-lg sm:text-xl text-zinc-400 mb-8 max-w-xl"
             >
-              Whether you cook, stitch, teach, repair or clean — get a personalized 
-              earning plan based on your location and experience.
+              {content.heroSubtitle}
             </motion.p>
 
             {/* CTA */}
@@ -137,11 +205,11 @@ const LandingPage = () => {
               className="flex flex-wrap gap-3"
             >
               <Link to="/register" className="btn-primary flex items-center gap-2">
-                Get Your Earning Plan
+                {content.ctaPrimary}
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link to="/about" className="btn-secondary flex items-center gap-2">
-                How It Works
+                {content.ctaSecondary}
               </Link>
             </motion.div>
 
@@ -154,15 +222,15 @@ const LandingPage = () => {
             >
               <span className="flex items-center gap-1.5">
                 <CheckCircle className="w-4 h-4 text-emerald-500" />
-                100% Free
+                {content.free}
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle className="w-4 h-4 text-emerald-500" />
-                No investment needed
+                {content.noInvestment}
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle className="w-4 h-4 text-emerald-500" />
-                Works in any city
+                {content.anyCity}
               </span>
             </motion.div>
           </div>
@@ -174,10 +242,10 @@ const LandingPage = () => {
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-3">
-              Choose your skill
+              {content.chooseSkill}
             </h2>
             <p className="text-zinc-400">
-              Each skill has multiple earning paths. We help you pick the best one.
+              {content.chooseSkillDesc}
             </p>
           </div>
 
@@ -198,9 +266,8 @@ const LandingPage = () => {
                     <skill.icon className={`w-7 h-7 text-${skill.color}-400`} />
                   </div>
                   <h3 className="font-semibold text-white mb-1">{skill.name}</h3>
-                  <p className="text-xs text-zinc-500 mb-2">{skill.nameHi}</p>
                   <p className="text-sm text-amber-400 font-medium">
-                    ₹{skill.earning}/mo
+                    ₹{skill.earning}{content.perMonth}
                   </p>
                 </Link>
               </motion.div>
@@ -214,18 +281,18 @@ const LandingPage = () => {
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-3">
-              How it works
+              {content.howItWorks}
             </h2>
             <p className="text-zinc-400">
-              3 simple steps to start earning
+              {content.threeSteps}
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { step: '01', title: 'Tell us your skill', desc: 'Choose what you are good at — cooking, stitching, teaching, repairing or cleaning' },
-              { step: '02', title: 'Get your plan', desc: 'We analyze your city, experience and create a personalized earning roadmap' },
-              { step: '03', title: 'Start earning', desc: 'Follow the step-by-step action plan and track your progress' },
+              { step: '01', title: content.step1Title, desc: content.step1Desc },
+              { step: '02', title: content.step2Title, desc: content.step2Desc },
+              { step: '03', title: content.step3Title, desc: content.step3Desc },
             ].map((item, index) => (
               <motion.div
                 key={index}
@@ -255,15 +322,15 @@ const LandingPage = () => {
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-3">
-              Real stories, real earnings
+              {content.realStories}
             </h2>
             <p className="text-zinc-400">
-              People like you who started their journey
+              {content.realStoriesDesc}
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t, index) => (
+            {testimonials.map((item, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
@@ -274,18 +341,18 @@ const LandingPage = () => {
               >
                 <Quote className="w-8 h-8 text-zinc-700 mb-4" />
                 <p className="text-zinc-300 mb-6 leading-relaxed">
-                  "{t.quote}"
+                  "{item.quote}"
                 </p>
                 <div className="flex items-center gap-3 pt-4 border-t border-zinc-800">
                   <div className="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-zinc-900 font-bold">
-                    {t.avatar}
+                    {item.avatar}
                   </div>
                   <div className="flex-1">
-                    <p className="font-medium text-white">{t.name}</p>
-                    <p className="text-sm text-zinc-500">{t.skill} • {t.location}</p>
+                    <p className="font-medium text-white">{item.name}</p>
+                    <p className="text-sm text-zinc-500">{item.skill} • {item.location}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-amber-400 font-semibold">{t.earning}</p>
+                    <p className="text-amber-400 font-semibold">{item.earning}</p>
                   </div>
                 </div>
               </motion.div>
@@ -299,10 +366,10 @@ const LandingPage = () => {
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              { value: `${memberCount.toLocaleString()}+`, label: 'Active Earners' },
-              { value: '45%', label: 'Women Users' },
-              { value: '60%', label: 'Tier 2-3 Cities' },
-              { value: '₹15K', label: 'Avg First Month' },
+              { value: `${memberCount.toLocaleString()}+`, label: content.activeEarners },
+              { value: '45%', label: content.womenUsers },
+              { value: '60%', label: content.tier23Cities },
+              { value: '₹15K', label: content.avgFirstMonth },
             ].map((stat, index) => (
               <motion.div
                 key={index}
@@ -330,18 +397,17 @@ const LandingPage = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              Ready to start earning?
+              {content.readyToStart}
             </h2>
             <p className="text-zinc-400 mb-8 max-w-lg mx-auto">
-              Join {memberCount.toLocaleString()}+ people who are already earning 
-              with their skills. It takes 2 minutes to get started.
+              {content.joinPeople}
             </p>
             <Link to="/register" className="btn-primary inline-flex items-center gap-2 text-lg px-8 py-4">
-              Get Started Free
+              {content.getStarted}
               <ArrowRight className="w-5 h-5" />
             </Link>
             <p className="text-zinc-600 text-sm mt-4">
-              No credit card • No fees • Just opportunities
+              {content.noCards}
             </p>
           </motion.div>
         </div>
@@ -357,12 +423,12 @@ const LandingPage = () => {
             <span className="font-semibold">Earnify</span>
           </div>
           <p className="text-sm text-zinc-600">
-            Empowering skills, changing lives
+            {content.tagline}
           </p>
           <div className="flex gap-6 text-sm text-zinc-500">
-            <Link to="/about" className="hover:text-white transition-colors">About</Link>
-            <button className="hover:text-white transition-colors">Privacy</button>
-            <button className="hover:text-white transition-colors">Terms</button>
+            <Link to="/about" className="hover:text-white transition-colors">{content.about}</Link>
+            <button className="hover:text-white transition-colors">{content.privacy}</button>
+            <button className="hover:text-white transition-colors">{content.terms}</button>
           </div>
         </div>
       </footer>

@@ -30,12 +30,12 @@ const Navbar = () => {
   };
 
   const navLinks = [
-    { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { path: '/earning-plan', label: 'Earning Plan', icon: TrendingUp },
-    { path: '/progress', label: 'Progress', icon: TrendingUp },
-    { path: '/community', label: 'Community', icon: Users },
-    { path: '/resources', label: 'Resources', icon: BookOpen },
-    { path: '/mentorship', label: 'Mentorship', icon: Sparkles },
+    { path: '/dashboard', label: t('nav.dashboard'), icon: LayoutDashboard },
+    { path: '/earning-plan', label: t('nav.earningPlan'), icon: TrendingUp },
+    { path: '/progress', label: t('nav.progress'), icon: TrendingUp },
+    { path: '/community', label: t('nav.community'), icon: Users },
+    { path: '/resources', label: t('nav.resources'), icon: BookOpen },
+    { path: '/mentorship', label: t('nav.mentorship'), icon: Sparkles },
   ];
 
   const isActive = (path) => location.pathname === path;
@@ -136,7 +136,7 @@ const Navbar = () => {
                               className="flex items-center gap-3 px-3 py-2 text-zinc-300 hover:bg-zinc-800 rounded-lg transition-colors"
                             >
                               <UserCircle className="w-4 h-4" />
-                              Profile
+                              {t('nav.profile')}
                             </Link>
                             <Link
                               to="/settings"
@@ -144,7 +144,7 @@ const Navbar = () => {
                               className="flex items-center gap-3 px-3 py-2 text-zinc-300 hover:bg-zinc-800 rounded-lg transition-colors"
                             >
                               <Settings className="w-4 h-4" />
-                              Settings
+                              {t('nav.settings')}
                             </Link>
                           </div>
                           
@@ -157,7 +157,7 @@ const Navbar = () => {
                               className="flex items-center gap-3 px-3 py-2 text-red-400 hover:bg-red-500/10 w-full rounded-lg transition-colors"
                             >
                               <LogOut className="w-4 h-4" />
-                              Sign out
+                              {t('nav.logout')}
                             </button>
                           </div>
                         </motion.div>
@@ -169,10 +169,10 @@ const Navbar = () => {
             ) : (
               <div className="flex items-center gap-2">
                 <Link to="/login" className="btn-ghost text-sm">
-                  Sign in
+                  {t('auth.signIn')}
                 </Link>
                 <Link to="/register" className="btn-primary text-sm px-4 py-2">
-                  Get Started
+                  {t('auth.signUp')}
                 </Link>
               </div>
             )}
@@ -234,7 +234,7 @@ const Navbar = () => {
                 className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900"
               >
                 <UserCircle className="w-5 h-5" />
-                Profile
+                {t('nav.profile')}
               </Link>
 
               <button
@@ -245,7 +245,7 @@ const Navbar = () => {
                 className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-400 hover:bg-red-500/10 w-full"
               >
                 <LogOut className="w-5 h-5" />
-                Sign out
+                {t('nav.logout')}
               </button>
             </div>
           </motion.div>
